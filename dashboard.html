@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFEVERSE · 진행 대시보드</title>
+<style>
+:root{color-scheme:light;--bg:#f2f5f5;--paper:#fff;--ink:#182b30;--muted:#4d6267;--border:#d7e1e2;--accent:#006052;--navy:#102d35;--warm:#76470b;font-family:system-ui,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}button,input,select{font:inherit}button,a,input,select{outline-offset:3px}a{color:var(--accent)}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #008573}h1,h2,h3,p{margin:0}h2{font-size:1.26rem}small{font-size:.84rem}
+.hero{background:var(--navy);color:white;padding:2.3rem max(1rem,calc((100vw - 74rem)/2)) 4.2rem}.brand{color:#b0dfd4;font-weight:750;letter-spacing:.13em;font-size:.76rem}.hero h1{font-size:clamp(1.85rem,5vw,3rem);margin:.3rem 0}.hero p{color:#cee0e2}
+main{width:min(74rem,calc(100% - 2rem));margin:-2.2rem auto 3rem;position:relative}.summary,.roadmap{display:grid;gap:.75rem}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.card,.panel,.stage{background:var(--paper);border:1px solid var(--border);border-radius:.9rem}.card{padding:1rem 1.2rem}.card span{display:block;color:var(--muted);font-size:.88rem}.card strong{font-size:1.2rem;display:block;margin:.25rem 0}.card a,.card small{font-size:.83rem}.panel{margin-top:1rem;padding:1.15rem}.panel h2{margin-bottom:.25rem}.sub{color:var(--muted);font-size:.88rem}
+.roadmap{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:.85rem}.stage{text-align:left;padding:.75rem;color:var(--ink);min-height:5.5rem}.stage small{display:block;color:var(--muted);margin-top:.18rem}.stage[aria-pressed=true]{border:2px solid var(--accent);background:#e9f6f2;padding:calc(.75rem - 1px)}
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end;margin:.9rem 0}.toolbar label{display:grid;gap:.25rem;font-size:.85rem;font-weight:650}.toolbar input,.toolbar select{min-height:2.75rem;border:1px solid #aabfc2;border-radius:.5rem;padding:.4rem .65rem;background:#fff;color:var(--ink)}.toolbar .search{flex:1;min-width:min(100%,13rem)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;text-align:left}thead{background:#eff5f4}th,td{padding:.69rem .65rem;border-bottom:1px solid var(--border);vertical-align:top}td:first-child{min-width:12rem}th{white-space:nowrap}td:last-child{min-width:6rem}.task-title{font-weight:680}.task-id{display:block;color:var(--muted);font-size:.76rem}.pill{display:inline-block;border-radius:3rem;padding:.17rem .52rem;font-size:.76rem;font-weight:680;white-space:nowrap}.good{background:#dcf3eb;color:#005845}.partial{background:#fff0d9;color:var(--warm)}.neutral{background:#edf1f2;color:#41575b}.bad{background:#fbe8e7;color:#802d27}.detail-button{padding:0;min-height:1.7rem;background:none;border:0;color:var(--accent);font-weight:660;text-decoration:underline;text-underline-offset:.17rem}
+details{margin-top:1rem}summary{cursor:pointer;font-weight:650}.gate-list{padding-left:1.55rem}.gate-list li{margin:.38rem 0}.gate-list .pill{margin-left:.45rem}
+dialog{width:min(46rem,calc(100% - 1.5rem));max-height:88vh;padding:0;border:1px solid var(--border);border-radius:.9rem;color:var(--ink)}dialog::backdrop{background:#102d3588}.dialog-top{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1rem 1.2rem;background:#eff5f4}.dialog-body{padding:1.2rem}.close,.doc-button{border:1px solid #aabfc2;background:white;color:var(--ink);border-radius:.45rem;padding:.4rem .65rem;min-height:2.75rem}.doc-links{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}.doc-button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#e9f6f2}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f8;padding:.85rem;border-radius:.55rem;border:1px solid var(--border);font-size:.79rem;max-height:45vh;overflow:auto}.empty{padding:1rem;color:var(--muted)}
+@media(max-width:760px){.summary{grid-template-columns:1fr}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-bottom:3.2rem}.panel{padding:.85rem}main{width:calc(100% - 1.25rem)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="brand">LIFEVERSE</div><h1>전체 진행 대시보드</h1><p>2026년 12월 7일 작업 계획과 결과 보고서 기준</p></header>
+<main>
+<section class="summary" aria-label="핵심 진행 상태">
+  <article class="card"><span>단계 1 · 다이어리 MVP</span><strong id="phase-one-summary"></strong><small>범위 일부 구현 및 별도 검수는 따로 집계</small></article>
+  <article class="card"><span>출시 차단 기준</span><strong>4 PASS · 4 NOT RUN</strong><a href="reports/QA-단계1.md">QA 결과 파일</a></article>
+  <article class="card"><span>공개 배포</span><strong>PWA 셸 확인</strong><a href="https://lifeverse.connect-beseto.workers.dev/" target="_blank" rel="noopener">서비스 열기</a> · <button class="detail-button" id="deployment" type="button">배포 증빙</button></article>
+</section>
+<section class="panel" aria-labelledby="roadmap-title">
+  <h2 id="roadmap-title">로드맵</h2><p class="sub">단계를 선택하면 아래 작업 목록을 좁혀 볼 수 있습니다.</p>
+  <div class="roadmap" id="roadmap"></div>
+</section>
+<section class="panel" aria-labelledby="tasks-title">
+  <h2 id="tasks-title">작업 목록</h2>
+  <p class="sub">실행은 구현·작업 기록, 재확인은 후속 검증 기록입니다. PASS는 표기된 테스트 범위에만 적용됩니다.</p>
+  <div class="toolbar">
+    <label>단계<select id="stage"><option value="all">전체 단계</option></select></label>
+    <label>실행 상태<select id="execution"><option value="all">전체 상태</option><option>구현 확인</option><option>부분 구현</option><option>검수 실행</option><option>기록 없음</option></select></label>
+    <label class="search">검색<input id="search" type="search" placeholder="작업 ID, 제목 또는 담당 역할"></label>
+  </div>
+  <p id="match-count" class="sub" role="status"></p>
+  <div class="table-wrap" tabindex="0" aria-label="진행 현황 표"><table>
+    <thead><tr><th scope="col">작업</th><th scope="col">실행</th><th scope="col">재확인</th><th scope="col">테스트</th><th scope="col">증빙</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+<section class="panel" aria-labelledby="gate-title">
+  <h2 id="gate-title">출시 검수</h2><p class="sub">단계 1 전체 출시는 보류 상태입니다. 공개 배포는 정적 PWA 셸 범위입니다.</p>
+  <details><summary>출시 차단 기준 8개 보기</summary><ol class="gate-list" id="gates"></ol><a href="reports/QA-단계1.md">검수 보고서 원본 열기</a></details>
+</section>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-top"><div><h2 id="detail-title"></h2><p class="sub" id="detail-meta"></p></div><form method="dialog"><button class="close">닫기</button></form></div>
+  <section class="dialog-body"><p id="detail-note"></p><div class="doc-links" id="doc-links"></div><a id="source-link">원본 파일 열기</a><pre id="preview" tabindex="0" aria-label="보고서 내용"></pre></section>
+</dialog>
+<script id="snapshot" type="application/json">{"gates":[["타 계정 데이터 접근 성공","NOT RUN"],["편집 데이터 유실","NOT RUN"],["결제 중복 지급 또는 환불 후 권리 미회수","NOT RUN"],["삭제 후 사진 URL 접근 가능","NOT RUN"],["위치 변경 3회 성공","PASS"],["PLUS 활성 사용자 휴면 삭제","PASS"],["출처·라이선스 없는 추억 자료 공개","PASS"],["클라이언트 화폐 생성·동일 결제 중복 충전·사용 지폐 환불","PASS"]],"plan":[{"owner":"backend-db","title":"로컬 Supabase 초기 마이그레이션","id":"P1-01"},{"owner":"qa-reviewer","title":"초기 스키마 독립 검수","id":"P1-02"},{"owner":"frontend-app","title":"React·Vite·TypeScript 앱 골격","id":"P1-03"},{"owner":"frontend-app","title":"PWA 설치 셸과 한국어·영어 라우팅","id":"P1-04"},{"owner":"frontend-app","title":"인증 클라이언트·환경 변수·세션 경계","id":"P1-05"},{"owner":"frontend-app","title":"OAuth 콜백과 Google 로그인","id":"P1-06"},{"owner":"frontend-app","title":"Kakao·Apple 로그인 연결","id":"P1-07"},{"owner":"backend-db","title":"프로필·동의·연령 서버 검증","id":"P1-08"},{"owner":"frontend-app","title":"온보딩 화면과 첫 장면 진입","id":"P1-09"},{"owner":"security-privacy","title":"가입·온보딩 독립 검수","id":"P1-10"},{"owner":"backend-db","title":"페이지 데이터·소유권 계약","id":"P1-11"},{"owner":"frontend-app","title":"홈 타임라인·연도 챕터","id":"P1-12"},{"owner":"frontend-app","title":"첫 장면 작성·페이지 보기","id":"P1-13"},{"owner":"backend-db","title":"유효 페이지 진행률 표시","id":"P1-14"},{"owner":"frontend-app","title":"진행률·날짜 정확도 UI","id":"P1-15"},{"owner":"backend-db","title":"링크 저장과 한도","id":"P1-16"},{"owner":"frontend-app","title":"링크 카드와 실패 상태","id":"P1-17"},{"owner":"backend-db","title":"사진 업로드·열람 권한","id":"P1-18"},{"owner":"frontend-app","title":"사진 추가·제거 화면","id":"P1-19"},{"owner":"security-privacy","title":"페이지·미디어 독립 권한 검수","id":"P1-20"},{"owner":"editor-2d","title":"1080×1440 캔버스와 레이아웃 로딩","id":"P1-21"},{"owner":"editor-2d","title":"이동·크기 조절·회전","id":"P1-22"},{"owner":"editor-2d","title":"레이어 순서·잠금","id":"P1-23"},{"owner":"editor-2d","title":"실행 취소·재실행","id":"P1-24"},{"owner":"editor-2d","title":"3초 자동 저장과 상태 표시","id":"P1-25"},{"owner":"editor-2d","title":"저장 재시도·충돌 복구","id":"P1-26"},{"owner":"content-memory","title":"무료 기본 꾸미기 카탈로그","id":"P1-27"},{"owner":"editor-2d","title":"기본 세트 지급과 캔버스 적용","id":"P1-28"},{"owner":"editor-2d","title":"자동 레이아웃 추천 10종","id":"P1-29"},{"owner":"qa-reviewer","title":"편집 독립 검수","id":"P1-30"},{"owner":"backend-db","title":"기억 질문 시드 구조와 검증","id":"P1-31"},{"owner":"content-memory","title":"질문 초안·검수 배치 정의","id":"P1-32"},{"owner":"backend-db","title":"질문 편집·승인과 응답 권한","id":"P1-33"},{"owner":"frontend-app","title":"기억 질문 화면","id":"P1-34"},{"owner":"content-memory","title":"추억 자료 2개국 선정과 수집 규칙","id":"P1-35"},{"owner":"content-memory","title":"추억 카드 수집·검증 배치","id":"P1-36"},{"owner":"backend-db","title":"카드 승인·사용자 제안 권한","id":"P1-37"},{"owner":"frontend-app","title":"챕터 추억 카드·스티커·제안 화면","id":"P1-38"},{"owner":"frontend-app","title":"브라우저 PDF 내보내기","id":"P1-39"},{"owner":"frontend-app","title":"사진·페이지 ZIP 내보내기","id":"P1-40"},{"owner":"backend-db","title":"휴면 판정·복귀 DB 작업","id":"P1-41"},{"owner":"backend-db","title":"휴면 안내 큐·앱 배너","id":"P1-42"},{"owner":"backend-db","title":"삭제 유예·사진 접근 차단 검증","id":"P1-43"},{"owner":"frontend-app","title":"설정·공개 범위·휴면 안내 화면","id":"P1-44"},{"owner":"frontend-app","title":"기본 관리자 승인 화면","id":"P1-45"},{"owner":"content-memory","title":"콘텐츠 재고·출처 최종 검수","id":"P1-46"},{"owner":"qa-reviewer","title":"출시 차단 기준 독립 검수","id":"P1-47"},{"owner":"ops-cost","title":"비용 재계산·베타 측정 점검","id":"P1-48"},{"owner":"qa-reviewer","title":"발견 결함 수정·독립 재검수","id":"P1-49"},{"owner":"lead-planner","title":"베타 증빙과 단계 2 진입 판정","id":"P1-50"}],"reports":{"P1-01-2026-12-07.md":"# P1-01·P1-03·P1-04 — 앱과 로컬 DB 골격\n\n## 변경 범위\n\n- app/에 React·Vite·TypeScript 앱, PWA 매니페스트·아이콘·서비스 워커, i18n, 라우팅, 공개 Supabase 클라이언트, 빌드·테스트 설정을 추가했다.\n- supabase/에 로컬 CLI 설정, project/schema.sql과 동일한 0001_init.sql, 가상 질문 두 건만 담은 seed.sql을 추가했다.\n- 루트 .env.example에는 값 없이 공개 환경 변수 이름만 기재했다. Playwright 스모크는 tests/e2e/에 있다.\n\n## 검증\n\n| 검사 | 결과 |\n|---|---|\n| npm run build | PASS · TypeScript 컴파일, Vite 번들, PWA 서비스 워커 생성 |\n| npm test / npm run lint / npm run typecheck | PASS · 단위 테스트 1개, 린트 및 타입 검사 성공 |\n| 빌드 번들 service_role 검사 | PASS · 일치 0건 |\n| Chrome PWA | Playwright 개별 테스트 PASS · 매니페스트, 설치 가능성 진단, 서비스 워커 제어, 오프라인 새로고침 확인. 자동화 프로필의 시크릿 모드 제한만 제외했다. |\n| 초기 마이그레이션·합성 시드 | PASS · SHA-256 일치. 임베디드 PostgreSQL에서 Supabase auth 모형을 사용해 마이그레이션 적용 후 한국어·영어 draft 각 1건 확인. |\n| Supabase CLI 로컬 리셋·타입 생성 | NOT RUN · Docker/Podman이 없어 로컬 스택을 시작할 수 없었다. |\n| 독립 스키마 회귀 및 Lighthouse | NOT RUN · 스키마 회귀는 독립 검수 작업이다. 설치 가능성은 Chrome 진단으로 확인했다. |\n\n## 비용 영향과 다음 작업\n\n유료 연결과 운영 배포 없이 로컬에서 실행했다. 런타임 의존성 감사 결과 취약점 0건이며 개발 의존성을 포함하면 중간 등급 4건이 보고됐다. 로컬 Supabase 리셋과 타입 생성은 컨테이너 런타임이 있는 환경에서 검증한다. 다음 작업은 별도 대화의 P1-02 SQL 권한 회귀 검수다.","P1-02-T20-2026-12-07.md":"# P1-02 · T20 휴면 삭제 회귀 수정 · 2026-12-07\n\n최신 QA 보고서에서 재현된 T20의 wall_slots_floor_id_fkey 오류만 수정했다. 삭제할 계정이 소유한 박물관의 벽 슬롯을 계정 삭제보다 먼저 제거한다. 같은 트랜잭션에서 페이지 삭제가 이미 삭제 중인 층의 벽 슬롯을 갱신하는 상황을 피한다. 계정 삭제 자격, 안내 일정, R2 작업 큐, 다른 계정의 전시 로직을 변경하지 않았다.\n\n## 변경 파일\n\n- supabase/migrations/20261207120000_lifecycle_wall_slots.sql\n- supabase/rollback/20261207120000_lifecycle_wall_slots_down.sql\n- reports/P1-02-T20-2026-12-07.md\n\n## 같은 테스트 재실행\n\n| 실행 | 수정 전 | 수정 후 |\n|---|---|---|\n| SQL 31개를 단일 트랜잭션으로 실행 | T20 FAIL, 28개 PASS, T21·T22 NOT RUN | 31/31 PASS, T20 포함 |\n| 같은 SQL을 문장별 자동 커밋으로 실행 | 31/31 PASS | 31/31 PASS, 타 계정 차단 포함 |\n\n네이티브 PostgreSQL 19 시험 빌드의 빈 로컬 DB에 초기·수정 마이그레이션과 합성 시드를 적용했다. 테스트 SQL은 기존 파일을 사용했다. project/schema.sql과 0001_init.sql의 해시 동일성을 확인했다. Supabase 컨테이너는 NOT RUN. 로컬 합성 데이터만 사용했으며 유료 비용은 없다.\n\n되돌리기가 필요한 경우 supabase/rollback/20261207120000_lifecycle_wall_slots_down.sql이 기존 함수 정의를 복원한다. 이 파일은 자동 적용 디렉터리 밖에 있으며 실행하지 않았다.\r\n","QA-P1-02-retest-2026-12-07.md":"# P1-02 SQL 권한 회귀 재검증 · 2026-12-07\n\n담당 qa-reviewer. 적용 스킬 qa-release-gates, rls-policy-patterns. 계획의 첫 미완료 작업인 P1-02를 선택했다.\n\n| 검사 | 결과 | 증빙 |\n|---|---|---|\n| SQL 31개 회귀 | PASS 31/31 | 새 네이티브 PostgreSQL 19 시험 빌드에서 초기 마이그레이션 및 합성 질문 2건을 적용했다. psql처럼 문장마다 자동 커밋했다. T20·T21·T22 모두 통과. |\n| 두 계정 접근 | PASS | T12·T13에서 B는 A의 공개 페이지만 조회했고, 프로필 원본·비공개 층 조회와 페이지 수정은 차단됐다. |\n| 이전 T20 실패 대조 | 재현 | 같은 서버의 새 DB에서 전체 SQL을 한 트랜잭션으로 실행하니 28개 통과 후 T20에서 동일한 wall_slots_floor_id_fkey 오류가 났다. 이 대조 실행의 T21·T22는 NOT RUN. |\n| 별도 세션 독립 검수 | NOT RUN | 구현과 같은 대화에서 재검증했다. |\n| psql 실행 파일, Supabase 컨테이너, 브라우저/R2 | NOT RUN | 네이티브 서버에 드라이버로 접속했고 psql 전용 메타 명령은 실행기에서 변환했다. |\n\n저장소 변경은 이 보고서 1개다. 계획이 지정한 문장별 실행 방식에서 모두 통과해 제품 코드와 마이그레이션을 변경하지 않았다. 서버 데이터는 작업 폴더에 두었고 초기 npm 호출은 사용자 패키지 경로에 검증용 바이너리를 설치했다. 로컬 테스트만 수행했으며 유료 비용은 발생하지 않았다.\r\n","QA-P1-02-2026-12-07.md":"# P1-02 QA 검수 · 2026-12-07\n\n대상은 P1-01의 `supabase/migrations/0001_init.sql`과 합성 시드다. qa-reviewer 기준으로 검수했다. 구현과 같은 대화에서 실행했으므로 별도 세션 독립 검수는 NOT RUN이다. 운영 시스템에 연결하지 않았다.\n\n| 수용 기준 | 테스트 | 결과 | 증빙 |\n|---|---|---|---|\n| 초기 스키마 원본과 동일 | SHA-256 비교 | PASS | `project/schema.sql`과 마이그레이션 해시 동일 |\n| 빈 DB 적용과 합성 시드 | 임베디드 PostgreSQL(PGlite), Supabase auth 모형 | PASS | 마이그레이션 적용 후 합성 draft 질문 ko 1건·en 1건 |\n| 두 합성 계정 직접 읽기 | authenticated 역할에서 JWT sub를 A/B로 바꾸고 동일 페이지 ID 조회 | PASS | A 비공개 페이지·사진 메타데이터·링크 각 1건. B는 각 0건. 공개 전환 후 B 각 1건, 비공개 복귀 후 각 0건. |\n| 두 합성 계정 직접 수정 | B가 같은 비공개 페이지를 UPDATE RETURNING | PASS | 반환 0건. 기존 회귀 T12·T13도 통과했다. |\n| 기존 SQL 31개 | PGlite에서 psql 메타 명령만 변환하고 복사된 마이그레이션으로 실행 | FAIL | 28개 PASS, T20 FAIL, T21·T22 NOT RUN. |\n| 표준 psql 및 Supabase 로컬 스택 | 원본 psql 명령, Supabase 전체 환경 | NOT RUN | psql·Docker·Podman 미설치 |\n| 브라우저 두 계정 및 사진 객체 URL | Playwright 인증·API 및 R2 직접 접근 | NOT RUN | 현재 골격에 두 계정 인증·사진 제공 흐름이 없다. |\n| 독립 세션 검수 | 구현 대화와 분리해 재실행 | NOT RUN | 이번 실행은 구현과 같은 대화다. |\n\nPGlite 회귀 통과 항목은 T1–T10, T11a, T12–T19, T23–T31이다. T20의 합성 계정 삭제 구간에서 `run_lifecycle(now() + interval \u002731 days\u0027)`가 `delete from auth.users where id = r.id`를 실행할 때 `wall_slots_floor_id_fkey` 위반이 재현됐다. 참조된 floor ID가 `floors`에 없다는 오류다. 표준 psql 또는 Supabase에서도 재현되는지는 미검증이다.\n\n판정 **미통과**. 회귀 전체가 통과할 때까지 P1-02 종료 판정을 보류한다. 제품 코드와 스키마는 수정하지 않았다.","P1-05-2026-12-07.md":"# P1-05 인증 클라이언트와 세션 경계 · 2026-12-07\n\n담당 frontend-app. project-bootstrap과 social-login을 적용했다. 현재 Cloudflare 정적 셸 배포와 별도로 로컬에서 구현했다.\n\n- App.tsx에서 Supabase 초기 세션 확인을 기다리고, 비로그인 사용자는 /login으로, 세션 보유 사용자는 다이어리로 보낸다.\n- 공개 publishable 및 레거시 anon 키만 클라이언트에 허용한다. Vite는 잘못 들어간 비공개 키를 번들 생성 전에 값 출력 없이 거부한다. 콜백 구현에 앞서 PKCE 설정을 적용했다.\n- Login.tsx와 한·영 메시지, 기존 Chrome PWA 테스트를 갱신했다. 소셜 로그인 버튼과 콜백은 P1-06 이후 범위다.\n\n## 검증\n\n- PASS: 빌드, Vitest 1개, ESLint.\n- PASS: 합성 서버 키 주입 시 빌드 거부. 정상 번들에서는 테스트 키 및 서버 역할 문자열 일치 0건.\n- PASS: Chrome에서 비로그인 사용자가 /login으로 이동하고 오프라인 새로고침 후에도 로그인 셸을 확인했다. 합성 세션이 있는 별도 Chrome 컨텍스트에서는 /login에서 다이어리로 이동했다.\n- NOT RUN: 실제 Supabase 프로젝트, 공급자 OAuth, 운영 배포, 별도 세션 독립 검수. 테스트는 실제 공급자 연결 없이 수행했다.\n\n새 서비스 연결과 추가 비용은 없다. 다음 작업은 P1-06 Google OAuth 콜백과 로그인이다.\r\n","P1-06-2026-12-07.md":"# P1-06 · Google OAuth와 Kakao 연결 · 2026-12-07\n\nfrontend-app 역할, social-login 스킬. Google OAuth 콜백과 로그아웃을 연결했고, 같은 콜백을 쓰는 P1-07 Kakao 버튼도 연결했다. Apple과 온보딩은 후속 범위다.\n\n## 변경 파일\n\n- app/src/App.tsx, app/src/routes/AuthCallback.tsx, app/src/routes/Login.tsx, app/src/routes/DiaryHome.tsx\n- app/src/i18n/ko.json, app/src/i18n/en.json, app/src/index.css\n\n앱에서 PKCE 인증을 시작하고 /auth/callback으로 돌아오면 Supabase SDK가 코드 교환을 처리한다. 로그인 성공 후 touch_seen을 호출하고, 취소·실패에서는 로그인 화면으로 돌아온다. Kakao 로그인은 account_email 범위를 요청하지 않는다. 버튼 최소 높이는 44px이다.\n\n## 검증\n\nnpm run build, npm run lint, Vitest 1개 PASS. 합성 OAuth 응답을 이용한 Chrome 검증에서 Google 및 이메일 없는 Kakao 코드 교환, touch_seen 1회 호출, 로그아웃, Google 동의 취소 후 로그인 화면 복귀를 확인했다.\n\n실제 Google·Kakao 계정 및 Supabase 프로젝트 연동, 계정 연결 충돌, 가입 후 온보딩, 별도 대화 독립 검수는 NOT RUN. 공급자 설정 변경, 비밀키 입력, Git 푸시, 운영 배포는 수행하지 않았고 추가 비용은 없다.\n\n실제 브라우저 테스트에는 Supabase 프로젝트 URL과 공개 publishable 키가 빌드 환경에 필요하다. 공급자 Client Secret은 Supabase에만 둔다.\r\n","P1-PWA-DEPLOY-2026-12-07.md":"# lifeverse PWA 셸 배포 · 2026-12-07\n\n사용자 승인 후 기존 lifeverse Worker에만 검증한 정적 빌드를 Wrangler로 배포했다.\n- URL: https://lifeverse.connect-beseto.workers.dev/\n- Worker 버전: ce7f36b8-5c11-49d1-879d-ce1da6d67c78\n- 빌드 원본: c7bfbb9. Git 트리거 커밋 70c6716은 소스 변경이 없다.\n- Git 트리거는 lifemuseum 빌드를 시작했고 그 빌드는 실패했다. 최종 배포는 lifeverse를 명시한 직접 배포로 수행했다. Git 자동 배포는 검증되지 않았다.\n- 실제 URL Chrome 검증 PASS: HTTP 200, 인생 다이어리 제목, CSP 및 nosniff, 웹 매니페스트, 서비스 워커 제어, 오프라인 새로고침.\n- 운영 DB 마이그레이션, 결제, 유료 전환은 수행하지 않았다. 정적 셸 배포에 새로운 유료 서비스를 연결하지 않았다.\n- 이번 검증은 정적 셸 범위다. 로그인, 다이어리 작성, MVP 전체 출시는 후속이다.\r\n","P1-PAGES-2026-12-07.md":"# Cloudflare Pages 웹 배포 준비 · 2026-12-07\n\n담당 ops-cost. pwa-capacitor-release §1 기준. 준비는 로컬에서 끝냈다. 사이트 생성, Git 푸시, 원격 배포, 유료 설정 변경은 수행하지 않았다.\n\n## 변경 및 확인\n\n- app/public/_headers에 CSP, nosniff, Referrer-Policy를 추가했다. 해시된 /assets/ 파일은 1년 캐시, 서비스 워커와 등록 스크립트는 재검증 대상으로 설정했다. CSP는 현재 셸과 표준 Supabase 호스트용이다. 별도 R2 이미지 도메인을 연결할 때 해당 호스트를 추가하고 검증한다.\n- .env.example에서 기존 값과 서버 키 항목을 없애고 앱이 사용하는 공개 환경 변수 이름만 남겼다. 기존 키가 실제 서버 키라면 Supabase 대시보드에서 교체한다. 이전 커밋이나 복사본의 키는 별도 확인이 필요하다.\n- Node 24.21.0에서 npm run build, npm test(1개) PASS. dist/_headers와 원본 해시 일치. 서비스 워커는 정적 셸 프리캐시만 설정되어 있으며 사용자 API 응답에 대한 런타임 캐시 규칙이 없다. 빌드 산출물의 서버 키 문자열 검색 결과 0건.\n- Cloudflare 응답 헤더·배포 URL·PR 미리보기 검증은 NOT RUN. 현재 폴더에는 .git이 없고, 등록할 Git 원격을 확인하지 못했다. 로컬 준비에 추가 서비스 지출은 없었다.\n\n## 계정 소유자가 직접 할 일\n\n1. Supabase 대시보드에서 템플릿에 있던 키가 실제인지 확인한다. 실제 키라면 서버 의존성을 교체한 뒤 이전 키를 폐기한다. Git에 과거 값이 들어갔는지도 확인한다.\n2. GitHub 또는 GitLab의 비공개 저장소에 정리한 소스를 main 브랜치로 준비한다. .env, 운영 키, node_modules, dist는 업로드 대상에서 제외한다.\n3. Cloudflare 가입 또는 로그인 후 Workers \u0026 Pages → Create application → Pages → Import an existing Git repository로 이동한다. 승인 화면에서 대상 저장소를 선택한다.\n4. Production branch는 main, Root directory는 app, Build command는 npm run build, Build output directory는 dist를 입력한다. NODE_VERSION은 검증한 24.21.0을 사용한다.\n5. 정적 셸 확인만 할 경우 Supabase 값은 비워 둘 수 있다. 프런트엔드에 연결할 경우 승인된 테스트 프로젝트의 URL을 VITE_SUPABASE_URL, 공개 publishable 키를 VITE_SUPABASE_ANON_KEY에 넣는다. 서버용 secret과 service_role은 넣지 않는다. VITE_R2_PUBLIC_BASE는 현재 비워 둔다.\n6. Save and Deploy에서 멈춘다. 이 버튼은 첫 배포를 즉시 실행한다. QA-단계1.md의 7번 FAIL 해소와 대표의 명시적 승인 후 진행한다. Git 연동을 활성화하면 main 변경과 PR 미리보기가 자동 배포를 유발하므로 설정 시점도 승인 범위에 포함한다.\n\n공식 문서\n- https://developers.cloudflare.com/pages/get-started/git-integration/\n- https://developers.cloudflare.com/pages/configuration/build-configuration/\n- https://developers.cloudflare.com/pages/configuration/build-image/\n- https://developers.cloudflare.com/pages/configuration/headers/\n- https://supabase.com/docs/guides/getting-started/api-keys\r\n","P2-01-2026-12-07.md":"# P2-01 · 박물관 건축 자격 진행률 · 2026-12-07\n\n단계 2 작업 시작 요청에 따라 PRD §5.4와 build-eligibility-location 스킬대로 건축 자격 진행률을 구현했다. 단계 1 출시 검증은 종료 처리하지 않았다.\n\n- 변경: app/src/routes/MuseumProgress.tsx, app/src/routes/DiaryHome.tsx, app/src/App.tsx, app/src/index.css, app/src/i18n/ko.json, app/src/i18n/en.json.\n- 로그인 홈은 본인용 my_eligibility RPC의 distinct_years, valid_pages, eligible을 사용한다. 기본값을 0으로 가정하지 않고 요청 실패와 재시도를 표시한다. 계정 전환 시 이전 진행 상태는 폐기한다.\n- 앱이 미인정된 개별 페이지의 사유·개수를 추측하지 않으며, 기존 RPC가 알려 주는 총계와 유효 페이지 조건을 표시한다.\n- PASS: 빌드, 린트, Vitest 1개, Chrome 360px에서 9년·99페이지 미달, 10년·100페이지 충족, 실패 후 재시도, RPC 요청에 타 계정 인자 없음, 가로 넘침 없음.\n- NOT RUN: 실제 Supabase 인증 세션, 별도 대화 독립 검수. Chrome은 합성 세션과 모의 RPC로 실행했다. 별도 서비스 비용, DB 변경, Git 푸시와 배포는 없다.\n- 다음 단계 2 작업: 서버 도시 목록을 사용하는 국가·도시 선택 화면.\r\n"}}</script>
+<script>
+const data = JSON.parse(document.querySelector('#snapshot').textContent)
+const phaseNames = ['검증', '다이어리 MVP', '박물관', '공개·교류', '수익 확장']
+const pending = ['기록 없음','기록 없음','NOT RUN']
+const base = 'P1-01-2026-12-07.md'
+const oauth = 'P1-06-2026-12-07.md'
+const known = {
+  'P1-01': ['구현 확인','재실행 PASS','PASS · 로컬 DB', '초기 및 후속 마이그레이션을 합성 시드와 함께 적용했습니다. Supabase 컨테이너는 NOT RUN입니다.', [base,'P1-02-T20-2026-12-07.md']],
+  'P1-02': ['검수 실행','독립 검수 대기','PASS · SQL 31/31', 'T20 수정 후 단일 트랜잭션과 문장별 두 방식에서 모두 통과했습니다. 별도 대화 독립 검수는 NOT RUN입니다.', ['P1-02-T20-2026-12-07.md','QA-P1-02-retest-2026-12-07.md','QA-P1-02-2026-12-07.md']],
+  'P1-03': ['구현 확인','재실행 PASS','PASS · 빌드·타입·단위', 'React·Vite·TypeScript 골격을 생성했습니다. 이후 로컬 인증 작업에서 빌드와 테스트를 다시 확인했습니다.', [base,'P1-05-2026-12-07.md']],
+  'P1-04': ['구현 확인','공개 URL 확인','PASS · Chrome PWA', '공개 주소에서 첫 화면, 보안 헤더, 서비스 워커와 오프라인 새로고침을 확인했습니다.', ['P1-PWA-DEPLOY-2026-12-07.md',base,'P1-PAGES-2026-12-07.md']],
+  'P1-05': ['구현 확인','로컬 재확인','PASS · 모의 세션', '비로그인 이동, 세션 복원과 서버 키 빌드 차단을 로컬에서 확인했습니다. 실제 프로젝트 연동은 NOT RUN입니다.', ['P1-05-2026-12-07.md']],
+  'P1-06': ['구현 확인','실계정 검증 대기','PASS · 모의 OAuth', 'Google 콜백, 취소 복귀와 로그아웃을 모의 응답으로 확인했습니다. 실제 Google 계정 로그인은 NOT RUN입니다.', [oauth]],
+  'P1-07': ['부분 구현','실계정 검증 대기','PASS · Kakao 모의', 'Kakao는 연결했고 모의 검증을 통과했습니다. Apple과 실제 Kakao 계정 로그인은 NOT RUN입니다.', [oauth]],
+  'P2-01': ['구현 확인','로컬 재확인','PASS · 모의 RPC', '9년·99페이지, 10년·100페이지, 실패 후 재시도를 로컬에서 확인했습니다. 실제 Supabase 세션 검증은 NOT RUN입니다.', ['P2-01-2026-12-07.md']]
+}
+const detailsByStage = {
+  0:['랜딩 페이지','사용자 인터뷰','클릭 프로토타입'],
+  2:['박물관 건축 자격 진행률','세계 지도와 국가·도시 선택','박물관 위치 변경 2회','1층 3D 박물관','자동 큐레이션','2D 대체 모드','상점','PLUS'],
+  3:['증축','층별 공개 범위','초대','정원과 무료 예약권','행사 공간','신고'],
+  4:['L$ 티켓','창작자 스튜디오','공동 장식 구매','스토어 출시']
+}
+const tasks = [0,1,2,3,4].flatMap(stage => stage === 1
+  ? data.plan.map(item => ({...item, stage}))
+  : detailsByStage[stage].map((title,index) => ({title,stage,id:stage === 2 && index === 0 ? 'P2-01' : ''})))
+const stageLabels = ['진척 기록 없음','기반·로그인 진행 중','건축 자격 구현 시작','후속 단계','후속 단계']
+function el(tag,text,className) {
+  const node=document.createElement(tag)
+  if(text) node.textContent=text
+  if(className) node.className=className
+  return node
+}
+function pill(label) {
+  const tone=label.startsWith('PASS') || label === '구현 확인' || label.includes('확인') && !label.includes('대기')
+    ? 'good' : label === 'FAIL' ? 'bad' : label.includes('부분') || label.includes('대기') ? 'partial' : 'neutral'
+  return el('span',label,'pill '+tone)
+}
+const stageSelect=document.querySelector('#stage')
+const roadmap=document.querySelector('#roadmap')
+for(const [index,name] of phaseNames.entries()){
+  stageSelect.append(new Option(index+' · '+name,String(index)))
+  const button=el('button','', 'stage')
+  button.type='button';button.dataset.stage=String(index)
+  button.append(el('strong',index+' · '+name),el('small',stageLabels[index]))
+  button.onclick=()=>{stageSelect.value=stageSelect.value===String(index)?'all':String(index);render()}
+  roadmap.append(button)
+}
+const one=tasks.filter(task=>task.stage===1)
+document.querySelector('#phase-one-summary').textContent=one.filter(task=>known[task.id]?.[0]==='구현 확인').length+' / '+one.length+' 구현 확인'
+const modal=document.querySelector('#detail')
+function showDetail(task,info) {
+  document.querySelector('#detail-title').textContent=task.title
+  document.querySelector('#detail-meta').textContent=[task.id,task.owner,...info.slice(0,3)].filter(Boolean).join(' · ')
+  document.querySelector('#detail-note').textContent=info[3]
+  const files=info[4]
+  const nav=document.querySelector('#doc-links')
+  const original=document.querySelector('#source-link')
+  nav.replaceChildren()
+  function selectFile(name){
+    original.href='reports/'+encodeURIComponent(name)
+    document.querySelector('#preview').textContent=data.reports[name]
+    for(const button of nav.children) button.setAttribute('aria-pressed',String(button.dataset.file===name))
+  }
+  for(const name of files){
+    const button=el('button',name,'doc-button')
+    button.type='button';button.dataset.file=name;button.onclick=()=>selectFile(name);nav.append(button)
+  }
+  selectFile(files[0])
+  modal.showModal()
+}
+function render(){
+  const stage=stageSelect.value
+  const execution=document.querySelector('#execution').value
+  const query=document.querySelector('#search').value.trim().toLowerCase()
+  for(const button of roadmap.children) button.setAttribute('aria-pressed',String(button.dataset.stage===stage))
+  const visible=tasks.filter(task=>{
+    const status=(known[task.id] || pending)[0]
+    const haystack=[task.id,task.title,task.owner].filter(Boolean).join(' ').toLowerCase()
+    return (stage==='all'||String(task.stage)===stage) && (execution==='all'||status===execution) && haystack.includes(query)
+  })
+  const rows=document.querySelector('#rows')
+  rows.replaceChildren()
+  document.querySelector('#match-count').textContent='작업 '+visible.length+'개'
+  for(const task of visible){
+    const info=known[task.id] || pending
+    const row=el('tr')
+    const title=el('td')
+    title.append(el('span',[task.id,task.owner].filter(Boolean).join(' · ') || '단계 '+task.stage,'task-id'))
+    const name=el(info[4]?'button':'span',task.title,info[4]?'detail-button':'task-title')
+    if(info[4]){name.type='button';name.onclick=()=>showDetail(task,info)}
+    title.append(name)
+    row.append(title)
+    for(const status of info.slice(0,3)){
+      const cell=el('td');cell.append(pill(status));row.append(cell)
+    }
+    const evidence=el('td')
+    if(info[4]){
+      const link=el('a','원본 보고서')
+      link.href='reports/'+encodeURIComponent(info[4][0]);evidence.append(link)
+    }else if(task.stage===1){
+      const link=el('a','계획서')
+      link.href='reports/PLAN-단계1.md';evidence.append(link)
+    }else{
+      const link=el('a','PRD')
+      link.href='project/PRD_v03.md';evidence.append(link)
+    }
+    row.append(evidence);rows.append(row)
+  }
+  if(!visible.length){
+    const row=el('tr'), cell=el('td','조건에 맞는 작업이 없습니다.','empty')
+    cell.colSpan=5;row.append(cell);rows.append(row)
+  }
+}
+document.querySelector('#deployment').onclick=()=>showDetail({title:'공개 PWA 셸 배포'},known['P1-04'])
+for(const id of ['stage','execution','search']) document.querySelector('#'+id).addEventListener('input',render)
+for(const [name,status] of data.gates){
+  const row=el('li',name);row.append(pill(status));document.querySelector('#gates').append(row)
+}
+render()
+</script>
+</body>
+</html>

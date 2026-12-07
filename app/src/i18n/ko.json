@@ -1,1 +1,27 @@
-{"title":"인생 다이어리"}
+{
+  "title": "인생 다이어리",
+  "auth": {
+    "title": "인생 다이어리 로그인",
+    "checkingSession": "로그인 상태를 확인하고 있습니다.",
+    "unconfigured": "로그인 연결이 아직 설정되지 않았습니다.",
+    "google": "Google로 로그인",
+    "kakao": "카카오로 로그인",
+    "connecting": "연결하는 중…",
+    "cancelled": "로그인이 취소됐습니다.",
+    "signInFailed": "로그인을 완료하지 못했습니다. 다시 시도해 주세요.",
+    "signOut": "로그아웃",
+    "signingOut": "로그아웃하는 중…",
+    "signOutFailed": "로그아웃하지 못했습니다. 다시 시도해 주세요."
+  },
+  "museum": {
+    "progressTitle": "박물관 건축 자격",
+    "loading": "건축 자격을 확인하고 있습니다.",
+    "loadFailed": "건축 자격을 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "eligible": "박물관 건축 조건을 충족했습니다.",
+    "ineligible": "서로 다른 생애 연도 10개와 유효 페이지 100개가 필요합니다.",
+    "lifeYears": "생애 연도",
+    "validPages": "유효 페이지",
+    "criteria": "연도가 확정되고 제목이 있으며, 사진이 한 장 이상 있거나 글이 50자 이상인 페이지를 세어요. 복제 페이지는 제외돼요."
+  }
+}

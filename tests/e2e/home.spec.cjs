@@ -2,7 +2,8 @@ const { expect, test } = require('../../app/node_modules/@playwright/test')
 
 test('the diary shell is installable and available offline', async ({ page, context }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: '인생 다이어리' })).toBeVisible()
+  await expect(page).toHaveURL(/\/login$/)
+  await expect(page.getByRole('heading', { name: '인생 다이어리 로그인' })).toBeVisible()
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest')
 
   const cdp = await context.newCDPSession(page)
@@ -15,7 +16,5 @@ test('the diary shell is installable and available offline', async ({ page, cont
 
   await context.setOffline(true)
   await page.reload()
-  await expect(page.getByRole('heading', { name: '인생 다이어리' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '인생 다이어리 로그인' })).toBeVisible()
 })
-
-

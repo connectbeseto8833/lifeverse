@@ -1,1 +1,27 @@
-{"title":"Life diary"}
+{
+  "title": "Life diary",
+  "auth": {
+    "title": "Sign in to Life diary",
+    "checkingSession": "Checking your sign-in status.",
+    "unconfigured": "Sign-in has not been configured yet.",
+    "google": "Sign in with Google",
+    "kakao": "Sign in with Kakao",
+    "connecting": "Connecting…",
+    "cancelled": "Sign-in was cancelled.",
+    "signInFailed": "Could not sign in. Please try again.",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "signOutFailed": "Could not sign out. Please try again."
+  },
+  "museum": {
+    "progressTitle": "Museum building eligibility",
+    "loading": "Checking building eligibility.",
+    "loadFailed": "Could not load building eligibility.",
+    "retry": "Try again",
+    "eligible": "You meet the museum building requirements.",
+    "ineligible": "You need 10 distinct life years and 100 qualifying pages.",
+    "lifeYears": "Life years",
+    "validPages": "Qualifying pages",
+    "criteria": "A page counts if it has a confirmed year, a title, and either a photo or at least 50 characters of text. Duplicate pages do not count."
+  }
+}
